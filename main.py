@@ -31,7 +31,7 @@ if missing:
 # Vehicle Manager
 # =========================
 vehicle_manager = VehicleManager(
-    region=3,  # North America
+    region=1,  # Europe
     brand=1,   # KIA
     username=USERNAME,
     password=PASSWORD,
@@ -142,92 +142,6 @@ def list_vehicles():
         return jsonify({
             "status": "success",
             "vehicles": vehicle_list
-        }), 200
-
-    except AuthenticationError as e:
-        return jsonify({
-            "error": "Authentication failed",
-            "details": str(e),
-            "action": "Open Kia app and complete 2FA"
-        }), 401
-
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
-
-@app.route("/start_climate", methods=["POST"])
-def start_climate():
-    if not authorize_request():
-        return jsonify({"error": "Unauthorized"}), 403
-
-    try:
-        refresh_and_sync()
-        vehicle_id = get_vehicle_id()
-
-        climate_options = ClimateRequestOptions(
-            set_temp=72,
-            duration=10
-        )
-
-        result = vehicle_manager.start_climate(vehicle_id, climate_options)
-
-        return jsonify({
-            "status": "climate_started",
-            "result": result
-        }), 200
-
-    except AuthenticationError as e:
-        return jsonify({
-            "error": "Authentication failed",
-            "details": str(e),
-            "action": "Open Kia app and complete 2FA"
-        }), 401
-
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
-
-@app.route("/stop_climate", methods=["POST"])
-def stop_climate():
-    if not authorize_request():
-        return jsonify({"error": "Unauthorized"}), 403
-
-    try:
-        refresh_and_sync()
-        vehicle_id = get_vehicle_id()
-
-        result = vehicle_manager.stop_climate(vehicle_id)
-
-        return jsonify({
-            "status": "climate_stopped",
-            "result": result
-        }), 200
-
-    except AuthenticationError as e:
-        return jsonify({
-            "error": "Authentication failed",
-            "details": str(e),
-            "action": "Open Kia app and complete 2FA"
-        }), 401
-
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
-
-@app.route("/unlock_car", methods=["POST"])
-def unlock_car():
-    if not authorize_request():
-        return jsonify({"error": "Unauthorized"}), 403
-
-    try:
-        refresh_and_sync()
-        vehicle_id = get_vehicle_id()
-
-        result = vehicle_manager.unlock(vehicle_id)
-
-        return jsonify({
-            "status": "car_unlocked",
-            "result": result
         }), 200
 
     except AuthenticationError as e:
