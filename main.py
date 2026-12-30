@@ -31,7 +31,7 @@ if missing:
 # Vehicle Manager
 # =========================
 vehicle_manager = VehicleManager(
-    region=1,  # Europe
+    region=9,  # Europe
     brand=1,   # KIA
     username=USERNAME,
     password=PASSWORD,
