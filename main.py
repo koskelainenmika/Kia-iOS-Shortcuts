@@ -104,17 +104,23 @@ def root():
 
 @app.route("/auth_status", methods=["GET"])
 def auth_status():
-    if not authorize_request():
-        return jsonify({"error": "Unauthorized"}), 403
+  if not authorize_request():
+      return jsonify({"error": "Unauthorized"}), 403
 
-    try:
-        ensure_authenticated()
-        return jsonify({"status": "authenticated"}), 200
-    except AuthenticationError as e:
-        return jsonify({
-            "status": "authentication_failed",
-            "message": str(e)
-        }), 401
+  try:
+      ensure_authenticated()
+      return jsonify({"status": "authenticated"}), 200
+  except AuthenticationError as e:
+      return jsonify({
+          "status": "authentication_failed",
+          "message": str(e)
+      }), 401
+  except Exception as e:
+      return jsonify({
+          "status": "error",
+          "type": type(e).__name__,
+          "message": str(e)
+      }), 500
 
 
 @app.route("/list_vehicles", methods=["GET"])
